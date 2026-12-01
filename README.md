@@ -1,4 +1,4 @@
-# Juno PM
+# Juno PM, by Daniel Swid
 
 Daniel Swid · T,Th · 1 Dec 2026
 

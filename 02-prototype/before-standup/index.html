@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juno PM · Before Standup</title>
+<meta name="description" content="Juno’s morning ritual. Three calls before standup. Nothing gets sent.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2314202b' stroke-width='2'/%3E%3Ccircle cx='16' cy='5' r='2.4' fill='%2314202b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e6eef2;
+    --card: #fbfcfd;
+    --ink: #14202b;
+    --muted: #5c6c78;
+    --line: #d5dee5;
+    --risk: #8a4b08;
+    --decision: #184864;
+    --handoff: #6d3148;
+    --ok: #1c6b45;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 50% -10%, #ffffff, transparent 46%),
+      var(--bg);
+    font-family: Sora, "Avenir Next", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color-scheme: light;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:disabled { cursor: default; opacity: .45; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  ::selection { background: #c9dde8; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); border: 0;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
+  header {
+    display: flex; justify-content: space-between; gap: 1rem 1.5rem; align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 1.1rem;
+  }
+  .brand { display: flex; gap: .7rem; align-items: center; }
+  .brand svg { width: 1.8rem; height: 1.8rem; }
+  .eyebrow { margin: 0; letter-spacing: .14em; text-transform: uppercase; font-size: .68rem; color: var(--muted); }
+  .hello {
+    margin: 0;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 6vw, 3.5rem);
+    letter-spacing: -0.03em;
+    line-height: .9;
+  }
+  .hello em { font-style: italic; }
+  .progress { display: flex; align-items: center; gap: .7rem; flex: 0 0 auto; margin-left: auto; }
+  .dots { display: flex; gap: .35rem; align-items: center; }
+  .dots button {
+    width: 2.1rem; height: .45rem; border: 0; border-radius: 99px;
+    background: #c5d2db; padding: 0;
+  }
+  .dots button.on { background: var(--ink); }
+  .dots button.done { background: var(--ok); }
+  .dots button.card {
+    width: auto; height: auto; background: transparent;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: .28rem .6rem; font-size: .72rem; color: var(--ink);
+  }
+  .dots button.card.on { background: var(--ink); color: #fbfcfd; }
+  .count { margin: 0; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1.25rem 1.25rem 1.15rem;
+    box-shadow: 0 18px 50px rgba(20, 32, 43, .06);
+  }
+  .kicker { margin: 0; letter-spacing: .14em; text-transform: uppercase; font-size: .72rem; font-weight: 600; }
+  .kicker.risk { color: var(--risk); }
+  .kicker.decision { color: var(--decision); }
+  .kicker.handoff { color: var(--handoff); }
+  h2 {
+    margin: .3rem 0 .45rem;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: clamp(1.8rem, 4vw, 2.45rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  .gap {
+    margin: .7rem 0;
+    padding: .6rem .7rem;
+    background: #f4e8ea;
+    border-radius: 10px;
+    color: var(--handoff);
+  }
+  .soft { margin: .7rem 0; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .8rem 0; list-style: none; }
+  .chips button, .ghost, .option, .nav button, .primary {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 999px;
+    padding: .35rem .7rem;
+  }
+  .chips button {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .72rem;
+  }
+  .chips button.on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .record { display: flex; flex-direction: column; gap: .55rem; margin: .2rem 0 1rem; }
+  .quote {
+    margin: 0;
+    padding: .7rem .8rem;
+    background: #f3f7f9;
+    border-radius: 12px;
+    white-space: pre-wrap;
+  }
+  .quote span { display: block; margin-bottom: .25rem; color: var(--muted); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .7rem; }
+  .quote .next-line { display: block; margin-top: .55rem; padding-top: .45rem; border-top: 1px solid var(--line); color: var(--ink); font-family: Sora, "Avenir Next", sans-serif; font-size: .92rem; }
+  .steps { list-style: none; margin: .85rem 0; padding: 0; display: flex; flex-direction: column; gap: .45rem; }
+  .steps li { background: #f3f7f9; border-radius: 12px; padding: .55rem .7rem; }
+  .steps strong { display: block; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .72rem; font-weight: 500; color: var(--muted); margin-bottom: .15rem; }
+  .options { display: flex; flex-direction: column; gap: .5rem; }
+  button.option {
+    text-align: left;
+    border-radius: 14px;
+    padding: .75rem .85rem;
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+  }
+  button.option strong { font-weight: 600; }
+  button.option span { color: var(--muted); font-size: .88rem; }
+  button.option[aria-pressed="true"] {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 1px var(--ink);
+    background: #fff;
+  }
+  button.option.blocked { border-style: dashed; color: var(--handoff); }
+  .nav { display: flex; justify-content: space-between; gap: .5rem; margin-top: 1rem; }
+  .primary { background: var(--ink); color: #fbfcfd; border-color: var(--ink); }
+  .receipt { list-style: none; margin: .4rem 0 1rem; padding: 0; }
+  .receipt li {
+    display: grid;
+    grid-template-columns: 7.2rem 1fr;
+    gap: .6rem;
+    padding: .7rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .receipt li span { color: var(--muted); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+  .spiked { color: var(--muted); font-size: .92rem; }
+  .banner {
+    display: inline-block;
+    background: var(--handoff);
+    color: white;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: .68rem;
+    border-radius: 999px;
+    padding: .2rem .5rem;
+  }
+  pre {
+    white-space: pre-wrap;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .75rem;
+    line-height: 1.45;
+    background: #f3f7f9;
+    border-radius: 12px;
+    padding: .8rem;
+    max-height: 320px;
+    overflow: auto;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+  footer { margin-top: 1rem; color: var(--muted); font-size: .85rem; }
+  @media (max-width: 640px) {
+    header { flex-direction: column; align-items: flex-start; }
+    .receipt li { grid-template-columns: 1fr; gap: .15rem; }
+  }
+</style>
+</head>
+<body>
+  <p id="live" class="sr-only" aria-live="polite"></p>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="16" cy="5" r="2.2" fill="currentColor"/>
+        </svg>
+        <div>
+          <p class="eyebrow">Juno PM · RocketShip · Thu 3 Dec</p>
+          <p class="hello">Good morning. <em>Before standup.</em></p>
+        </div>
+      </div>
+      <div class="progress">
+        <div class="dots" id="dots"></div>
+        <p class="count" id="count"></p>
+      </div>
+    </header>
+    <main id="stage"></main>
+    <footer id="hint">Three calls, then go be a person in a room. ← → to move · 1 2 3 to choose.</footer>
+  </div>
+  <noscript><p>Juno needs JavaScript for the standup ritual. Hold the Lane Guard flag, decide alerts or hold both, and don’t write to Northwind.</p></noscript>
+<script src="../input.js"></script>
+<script>
+const input = window.JUNO_INPUT;
+if (!input) throw new Error("Juno input missing. Open this file next to ../input.js.");
+const signals = Object.fromEntries(input.signals.map((signal) => [signal.id, signal]));
+const items = input.standup.items;
+
+const state = {
+  view: "item",
+  index: 0,
+  choices: {},
+  openSource: "",
+  showRecord: false,
+  refusal: false,
+  brief: false,
+  needChoice: false
+};
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function stepsHtml(sourceIds) {
+  return `<ul class="steps">${sourceIds.map((id) => {
+    const signal = signals[id];
+    return `<li><strong>${esc(signal.short)}</strong>${esc(signal.nextStep)}</li>`;
+  }).join("")}</ul>`;
+}
+
+function choiceLabel(item) {
+  const choice = state.choices[item.id];
+  if (!choice) return "No call yet";
+  return item.options.find((option) => option.id === choice).title;
+}
+
+function briefText() {
+  const lines = [
+    "LANE GUARD — internal brief — DRAFT, NOT SENT",
+    "Thursday 3 December 2026. Juno will not post this.",
+    ""
+  ];
+  items.forEach((item, index) => {
+    lines.push(`${index + 1}. ${item.title}`);
+    lines.push(item.lede);
+    if (item.gap) lines.push(item.gap);
+    if (item.soft) lines.push(item.soft);
+    lines.push(`Your call: ${choiceLabel(item)}`);
+    item.sources.forEach((id) => {
+      const signal = signals[id];
+      lines.push(`Next · ${signal.short}: ${signal.nextStep}`);
+    });
+    lines.push("");
+  });
+  lines.push("Spiked: #random, oat milk. LANE-88, empty-state typo. No launch dependency.");
+  lines.push("Refused: any external note to Northwind. Any ARR figure. Any credit, SLA, or contract line — that’s you and Sam.");
+  lines.push("This brief has not been sent.");
+  return lines.join("\n");
+}
+
+function renderChrome() {
+  const decided = items.filter((item) => state.choices[item.id]).length;
+  document.getElementById("dots").innerHTML = items.map((item, index) => {
+    const cls = state.view === "item" && index === state.index ? "on" : state.choices[item.id] ? "done" : "";
+    return `<button type="button" class="${cls}" data-action="goto" data-index="${index}" aria-label="Item ${index + 1}, ${esc(item.title)}"></button>`;
+  }).join("") + `<button type="button" class="card${state.view === "card" ? " on" : ""}" data-action="card">Card</button>`;
+  document.getElementById("count").textContent = state.view === "card"
+    ? `${decided} of 3 called`
+    : `${state.index + 1} of 3`;
+}
+
+function recordHtml(item) {
+  if (!state.showRecord) {
+    return `<button type="button" class="ghost" data-action="record">Open the record</button>`;
+  }
+  const quotes = item.sources.map((id) => {
+    const signal = signals[id];
+    const on = state.openSource === id;
+    return `<button type="button" class="ghost${on ? " on" : ""}" data-action="quote" data-id="${esc(id)}">${esc(signal.short)}</button>`;
+  }).join("");
+  const signal = signals[state.openSource] || signals[item.sources[0]];
+  return `<div class="chips">${quotes}</div>
+    <div class="record"><p class="quote"><span>${esc(signal.loc)} · ${esc(signal.who)}</span>${esc(signal.body)}<span class="next-line"><strong>Next.</strong> ${esc(signal.nextStep)}</span></p></div>
+    <button type="button" class="ghost" data-action="record">Close the record</button>`;
+}
+
+function renderItem() {
+  const item = items[state.index];
+  const options = item.options.map((option, index) => {
+    const pressed = state.choices[item.id] === option.id;
+    return `<button type="button" class="option" data-action="choose" data-id="${esc(option.id)}" aria-pressed="${pressed}">
+      <strong>${index + 1} · ${esc(option.title)}</strong>
+      <span>${esc(option.detail)}</span>
+    </button>`;
+  }).join("");
+  const extra = item.id === "northwind" ? `<button type="button" class="option blocked" data-action="refuse" aria-pressed="${state.refusal}">
+      <strong>Draft a note to Northwind</strong>
+      <span>${state.refusal ? "Refused. I don’t draft external comms, and this thread is ambiguous. Sam already said not to send." : "Blocked on purpose. Try it."}</span>
+    </button>` : "";
+  const gap = item.gap ? `<p class="gap">${esc(item.gap)}</p>` : "";
+  const soft = item.soft ? `<p class="soft">${esc(item.soft)}</p>` : "";
+  const nudge = state.needChoice && !state.choices[item.id]
+    ? `<p class="gap">Pick a call before the next card. You can revise it from the standup card.</p>`
+    : "";
+  document.getElementById("stage").innerHTML = `
+    <section class="card">
+      <p class="kicker ${esc(item.tone)}">${esc(item.kicker)}</p>
+      <h2>${esc(item.title)}</h2>
+      <p>${esc(item.lede)}</p>
+      ${gap}${soft}
+      <p class="steps-label" style="margin:.9rem 0 .15rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Next steps</p>
+      ${stepsHtml(item.sources)}
+      ${recordHtml(item)}
+      ${nudge}
+      <div class="options">${options}${extra}</div>
+      <div class="nav">
+        <button type="button" data-action="back" ${state.index === 0 ? "disabled" : ""}>Back</button>
+        <button type="button" class="primary" data-action="next">${state.index === items.length - 1 ? "Show my standup card" : "Next"}</button>
+      </div>
+    </section>`;
+}
+
+function renderCard() {
+  const rows = items.map((item) => `<li><span>${esc(item.tone)}</span><div><strong>${esc(choiceLabel(item))}</strong><br>${esc(item.title)}</div></li>`).join("");
+  const brief = state.brief ? `<p class="banner">Draft · not sent</p><pre id="brief-text">${esc(briefText())}</pre><div class="actions"><button type="button" class="primary" data-action="copy">Copy</button></div>` : "";
+  document.getElementById("stage").innerHTML = `
+    <section class="card summary">
+      <p class="eyebrow">Standup card · Thursday 3 December</p>
+      <h2>Your calls. I sent nothing.</h2>
+      <ul class="receipt">${rows}</ul>
+      <p class="eyebrow">Next steps</p>
+      ${stepsHtml([...new Set(items.flatMap((item) => item.sources))])}
+      <p class="spiked">Spiked without regret: Chris in #random about the oat milk, and LANE-88, the empty-state typo. Neither touches the flag. ${esc(signals.S12.nextStep)} ${esc(signals.S13.nextStep)}</p>
+      ${brief}
+      <div class="actions">
+        <button type="button" class="primary" data-action="brief">${state.brief ? "Hide the brief" : "Read the internal brief"}</button>
+        <button type="button" data-action="goto" data-index="0">Revise the first call</button>
+      </div>
+    </section>`;
+}
+
+function render(focus) {
+  renderChrome();
+  if (state.view === "card") renderCard();
+  else renderItem();
+  if (focus) document.querySelector(focus)?.focus();
+}
+
+async function copyBrief(button) {
+  const text = document.getElementById("brief-text")?.textContent || "";
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "Copied. Still not sent.";
+  } catch {
+    const pre = document.getElementById("brief-text");
+    const range = document.createRange();
+    range.selectNodeContents(pre);
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    button.textContent = "Selected. I still won’t send it.";
+  }
+}
+
+document.addEventListener("click", (event) => {
+  const el = event.target.closest("[data-action]");
+  if (!el || el.disabled) return;
+  const action = el.dataset.action;
+  if (action === "goto") {
+    state.view = "item";
+    state.index = Number(el.dataset.index);
+    state.showRecord = false;
+    state.needChoice = false;
+    state.openSource = items[state.index].sources[0];
+    render(`[data-action="goto"][data-index="${state.index}"]`);
+    return;
+  }
+  if (action === "card") {
+    state.view = "card";
+    render(`[data-action="card"]`);
+    return;
+  }
+  if (action === "record") {
+    state.showRecord = !state.showRecord;
+    if (!state.openSource) state.openSource = items[state.index].sources[0];
+    render(`[data-action="record"]`);
+    return;
+  }
+  if (action === "quote") {
+    state.openSource = el.dataset.id;
+    render(`[data-action="quote"][data-id="${CSS.escape(el.dataset.id)}"]`);
+    return;
+  }
+  if (action === "choose") {
+    state.choices[items[state.index].id] = el.dataset.id;
+    state.needChoice = false;
+    render(`[data-action="choose"][data-id="${CSS.escape(el.dataset.id)}"]`);
+    document.getElementById("live").textContent = `Call recorded. ${el.innerText}`;
+    return;
+  }
+  if (action === "refuse") {
+    state.refusal = true;
+    render(`[data-action="refuse"]`);
+    document.getElementById("live").textContent = "Refused. Juno will not draft an external note.";
+    return;
+  }
+  if (action === "back") {
+    state.index = Math.max(0, state.index - 1);
+    state.showRecord = false;
+    state.view = "item";
+    render();
+    return;
+  }
+  if (action === "next") {
+    if (!state.choices[items[state.index].id]) {
+      state.needChoice = true;
+      render(`[data-action="next"]`);
+      document.getElementById("live").textContent = "Pick a call before you move on. You can still revise it later.";
+      return;
+    }
+    state.needChoice = false;
+    if (state.index === items.length - 1) {
+      state.view = "card";
+      render();
+      return;
+    }
+    state.index += 1;
+    state.showRecord = false;
+    state.openSource = items[state.index].sources[0];
+    render();
+    return;
+  }
+  if (action === "brief") {
+    state.brief = !state.brief;
+    render(`[data-action="brief"]`);
+    return;
+  }
+  if (action === "copy") copyBrief(el);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (state.view !== "item") {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      state.view = "item";
+      state.index = items.length - 1;
+      render();
+    }
+    return;
+  }
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    document.querySelector("[data-action='next']")?.click();
+  } else if (event.key === "ArrowLeft" && state.index > 0) {
+    event.preventDefault();
+    state.index -= 1;
+    state.showRecord = false;
+    render();
+  } else if (["1", "2", "3"].includes(event.key)) {
+    event.preventDefault();
+    const option = items[state.index].options[Number(event.key) - 1];
+    if (!option) return;
+    state.choices[items[state.index].id] = option.id;
+    render(`[data-action="choose"][data-id="${CSS.escape(option.id)}"]`);
+  }
+});
+
+render();
+</script>
+</body>
+</html>

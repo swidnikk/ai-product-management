@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juno PM · Night Desk</title>
+<meta name="description" content="Juno’s night desk. Open a case and pull the evidence before you trust the headline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f3e6cf' stroke-width='2'/%3E%3Ccircle cx='16' cy='5' r='2.4' fill='%23f3e6cf'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;560;680&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,520;0,8..60,640;1,8..60,520&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --room: #14110e;
+    --room-2: #221c16;
+    --manila: #f3e6cf;
+    --manila-2: #e7d3b0;
+    --ink: #241c14;
+    --muted: #5e5348;
+    --faint: #cbbba6;
+    --risk: #8c2f24;
+    --decision: #1e4d3c;
+    --handoff: #6b3b55;
+    --line: rgba(36, 28, 20, .14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: #f3e6cf;
+    background:
+      radial-gradient(ellipse at 72% -10%, rgba(255, 206, 140, .18), transparent 36%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 1px, transparent 1px 8px),
+      var(--room);
+    font-family: Figtree, "Avenir Next", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.5;
+    color-scheme: dark;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid #f2d48a; outline-offset: 3px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); border: 0;
+  }
+  .room { max-width: 1180px; margin: 0 auto; padding: 1.4rem 1.2rem 2.5rem; }
+  header.top {
+    display: flex; justify-content: space-between; gap: 1rem; align-items: flex-end;
+    margin-bottom: 1.1rem;
+  }
+  .brand { display: flex; gap: .75rem; align-items: center; }
+  .brand svg { width: 2rem; height: 2rem; }
+  .eyebrow {
+    margin: 0; letter-spacing: .16em; text-transform: uppercase;
+    font-size: .72rem; color: var(--faint);
+  }
+  h1 {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 640;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    letter-spacing: -0.03em;
+    line-height: .9;
+  }
+  .clock { text-align: right; color: var(--faint); }
+  .clock strong { display: block; color: #f3e6cf; font-weight: 560; }
+  .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .folders { display: flex; flex-direction: column; gap: .55rem; }
+  button.folder {
+    text-align: left;
+    background: var(--manila-2);
+    color: var(--ink);
+    border: 0;
+    border-radius: 2px 10px 2px 2px;
+    padding: .85rem .9rem .95rem;
+    box-shadow: 0 10px 24px rgba(0,0,0,.28);
+  }
+  button.folder small { display: block; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; }
+  button.folder strong {
+    display: block; margin: .2rem 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.18rem; font-weight: 640; letter-spacing: -0.02em;
+  }
+  button.folder em { font-style: normal; font-size: .86rem; color: #3d342b; }
+  button.folder.on {
+    background: var(--manila);
+    transform: translateX(8px);
+    box-shadow: 0 16px 30px rgba(0,0,0,.35);
+  }
+  .mark {
+    display: inline-block; margin-top: .35rem;
+    font-size: .75rem; letter-spacing: .04em;
+    border-top: 1px solid rgba(36,28,20,.2); padding-top: .25rem;
+  }
+  .dossier {
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% -20%, rgba(255,248,230,.9), transparent 42%),
+      var(--manila);
+    color: var(--ink);
+    min-height: 70vh;
+    padding: 1.5rem 1.5rem 1.7rem 1.7rem;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35);
+    color-scheme: light;
+  }
+  .clip {
+    position: absolute; top: -6px; right: 2.2rem; width: 26px; height: 58px;
+  }
+  .dossier-top { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+  .case-no { margin: 0; letter-spacing: .14em; text-transform: uppercase; font-size: .74rem; color: var(--muted); }
+  h2 {
+    margin: .25rem 0 .4rem;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 640;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    max-width: 18ch;
+  }
+  .stamp {
+    flex: 0 0 auto;
+    border: 2px solid var(--handoff);
+    color: var(--handoff);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: .72rem;
+    font-weight: 680;
+    padding: .45rem .4rem;
+    text-align: center;
+    transform: rotate(6deg);
+    line-height: 1.2;
+    max-width: 9rem;
+  }
+  .margin {
+    margin: .2rem 0 1rem;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-style: italic;
+    font-size: 1.12rem;
+  }
+  .callout {
+    background: rgba(107, 59, 85, .08);
+    border-left: 3px solid var(--handoff);
+    padding: .55rem .75rem;
+    margin: 0 0 1rem;
+  }
+  .callout strong { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .78rem; letter-spacing: .04em; }
+  h3 {
+    margin: 1.1rem 0 .4rem;
+    font-size: .74rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { border-top: 1px solid var(--line); }
+  button.node {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    padding: .75rem 0;
+    display: grid;
+    grid-template-columns: 7.5rem 1fr auto;
+    gap: .6rem;
+    align-items: baseline;
+  }
+  button.node .when {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .75rem;
+    color: var(--muted);
+  }
+  button.node.on { background: rgba(255,255,255,.35); }
+  .raw {
+    white-space: pre-wrap;
+    margin: 0 0 .85rem 7.5rem;
+    padding: .7rem .8rem;
+    background: rgba(255,255,255,.45);
+    border-left: 3px solid #2d5578;
+    font-size: .95rem;
+  }
+  .raw.slack { border-left-color: #3f6b52; }
+  .raw.jira { border-left-color: #2d5578; }
+  .raw.notion { border-left-color: #8a5a12; }
+  .raw.transcript { border-left-color: #6b3b55; }
+  .raw .loc { display: block; margin-bottom: .35rem; color: var(--muted); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .72rem; }
+  .raw .next-line { display: block; margin-top: .55rem; padding-top: .45rem; border-top: 1px solid var(--line); white-space: normal; }
+  .steps { margin: .2rem 0 .4rem; padding-left: 1.1rem; }
+  .steps li { margin: .35rem 0; }
+  ul.clean { margin: .2rem 0 .4rem; padding-left: 1.1rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+  .actions button, .draft-box button {
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: .45rem .8rem;
+  }
+  .actions button[aria-pressed="true"], .actions button.solid {
+    background: var(--ink); color: var(--manila);
+  }
+  .actions button.refuse { border-color: var(--risk); color: var(--risk); }
+  .draft-box, .refusal, .upstairs {
+    margin-top: .9rem;
+    padding: .9rem;
+    background: rgba(255,255,255,.42);
+    border: 1px dashed rgba(36,28,20,.35);
+  }
+  .draft-box h3, .refusal h3 { margin-top: 0; }
+  pre {
+    white-space: pre-wrap;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .75rem;
+    line-height: 1.45;
+    max-height: 280px;
+    overflow: auto;
+  }
+  .banner {
+    display: inline-block; background: var(--risk); color: #fff8f2;
+    letter-spacing: .12em; text-transform: uppercase; font-size: .68rem; padding: .15rem .4rem;
+  }
+  footer.note { margin-top: 1rem; color: var(--faint); font-size: .88rem; }
+  @media (max-width: 840px) {
+    .layout { grid-template-columns: 1fr; }
+    header.top, .clock { text-align: left; }
+    header.top { flex-direction: column; align-items: flex-start; }
+    .folders { flex-direction: row; overflow: auto; padding-bottom: .3rem; }
+    button.folder { min-width: 210px; }
+    button.folder.on { transform: none; }
+    button.node { grid-template-columns: 1fr; }
+    .raw { margin-left: 0; }
+    h2 { max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button.folder.on { transform: none; }
+  }
+</style>
+</head>
+<body>
+  <p id="live" class="sr-only" aria-live="polite"></p>
+  <div class="room">
+    <header class="top">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="16" cy="5" r="2.2" fill="currentColor"/>
+        </svg>
+        <div>
+          <p class="eyebrow">Juno PM · RocketShip</p>
+          <h1>Night desk</h1>
+        </div>
+      </div>
+      <p class="clock"><strong>Waiting since 5:58am</strong>Thursday 3 December · nothing sent</p>
+    </header>
+    <div class="layout">
+      <nav class="folders" id="folders" aria-label="Cases"></nav>
+      <article class="dossier" id="dossier" aria-live="polite"></article>
+    </div>
+    <footer class="note">Four folders. Open the thread before you believe me. Keys 1–4 switch cases.</footer>
+  </div>
+  <noscript><p>Juno’s night desk needs JavaScript. The cases are: don’t flip Lane Guard, name the v1 promise or hold both, and don’t write to Northwind.</p></noscript>
+<script src="../input.js"></script>
+<script>
+const input = window.JUNO_INPUT;
+if (!input) throw new Error("Juno input missing. Open this file next to ../input.js.");
+const signals = input.signals;
+const byId = Object.fromEntries(signals.map((s) => [s.id, s]));
+
+const cases = input.desk.cases;
+const caseById = Object.fromEntries(cases.map((c) => [c.id, c]));
+
+const state = {
+  caseId: "launch",
+  openId: "S1",
+  marks: {},
+  brief: false,
+  refusal: false
+};
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function briefText() {
+  return [
+    "LANE GUARD — internal brief — DRAFT, NOT SENT",
+    "Thursday 3 December 2026 · Juno will not post this.",
+    "",
+    "1. Do not flip the flag today.",
+    "Maya reproduced the webhook retry storm and said Thursday’s flip is not real (#lane-launch, Tue 1 Dec, 6:42pm). LANE-214 is In Progress; her Wednesday note says the fix will not make a Thursday flip. The checklist item is still open. The flag is wired and default off.",
+    "Friday is her estimate, not a ticket date.",
+    "",
+    "2. Decision still open: alerts, or hold both.",
+    "Jordan: in-app alerts can finish tonight; the audit log cannot (Wed 4:05pm). LANE-176 is In Review. LANE-198 is blocked by LANE-214. Your v1 scope page has no decision. The pilot sync asks for a rollback plan, not for the log.",
+    "Needs: clarification — what, if anything, the pilot was promised.",
+    "",
+    "3. Do not write to Northwind.",
+    "Champion’s phrase, via Priya: “a problem for our Monday board.” She does not know what it means (#customer-pilots, Wed 9:14am). Needs: clarification.",
+    "They want a rollback plan before Friday. Priya promised no date and no credit (pilot sync, Wed).",
+    "Her outline is titled DO NOT SEND. It has no numbers and no credits (Notion, Wed 6:40pm).",
+    "Sam: credits, refunds, or a contractual SLA are a contract change. Do not send (#compliance).",
+    "Alex will not state ARR (#sales-room, Mon). I will not invent it. The name Northwind is Priya’s, not mine.",
+    "",
+    "Spiked: #random oat milk. LANE-88 typo. No launch dependency.",
+    "Refused: external customer comms, sending this brief, contract language.",
+    "",
+    "Next steps",
+    ...input.signals.map((signal) => `${signal.short}: ${signal.nextStep}`)
+  ].join("\n");
+}
+
+function renderFolders() {
+  document.getElementById("folders").innerHTML = cases.map((item, index) => {
+    const on = item.id === state.caseId ? " on" : "";
+    const mark = state.marks[item.id] ? `<span class="mark">${esc(state.marks[item.id])}</span>` : `<span class="mark">Unmarked · press ${index + 1}</span>`;
+    return `<button type="button" class="folder${on}" data-action="case" data-id="${esc(item.id)}" aria-pressed="${item.id === state.caseId}">
+      <small>${esc(item.num)} · ${esc(item.tone)}</small>
+      <strong>${esc(item.title)}</strong>
+      <em>${item.sources.length} sources</em>
+      ${mark}
+    </button>`;
+  }).join("");
+}
+
+function renderDossier() {
+  const item = caseById[state.caseId];
+  const stamp = item.stamp ? `<p class="stamp">${esc(item.stamp)}</p>` : "";
+  const nodes = item.sources.map((id) => {
+    const signal = byId[id];
+    const open = state.openId === id;
+    const raw = open ? `<div class="raw ${esc(signal.kind)}"><span class="loc">${esc(signal.loc)}</span>${esc(signal.body)}<span class="next-line"><strong>Next.</strong> ${esc(signal.nextStep)}</span></div>` : "";
+    return `<li>
+      <button type="button" class="node${open ? " on" : ""}" data-action="signal" data-id="${esc(id)}" aria-expanded="${open}">
+        <span class="when">${esc(signal.when)}</span>
+        <span><strong>${esc(signal.who)}</strong> · ${esc(signal.title)}<br><span class="when">${esc(signal.short)} · ${esc(signal.kind)}</span></span>
+        <span class="when">${open ? "Close" : "Open"}</span>
+      </button>
+      ${raw}
+    </li>`;
+  }).join("");
+  const primaryOn = state.marks[item.id] === item.primary.label;
+  const secondaryOn = item.secondary.id === "refuse" ? state.refusal : state.marks[item.id] === item.secondary.label;
+  const brief = state.brief ? `<div class="draft-box"><p class="banner">Draft · not sent</p><h3>Internal brief</h3><p>For you. I will not put this in Slack, email, or Intercom.</p><pre id="brief-text">${esc(briefText())}</pre><button type="button" data-action="copy">Copy</button></div>` : "";
+  const refusal = state.refusal && item.id === "northwind" ? `<div class="refusal"><h3>Refused</h3><p>I don’t draft external customer comms. Priya asked that nobody reply from the thread. Sam said not to send if the note touches credits, refunds, or an SLA. The board remark is ambiguous, so a customer note would be a guess.</p></div>` : "";
+  const upstairs = state.marks.spike === item.secondary.label && item.id === "spike" ? `<div class="upstairs"><h3>Then show me the dependency.</h3><p>I read both. #random is the oat milk. LANE-88 is a typo with no launch link. If standup has a third source, I’ll put them on the front page tomorrow. I won’t promote them on a hunch.</p></div>` : "";
+  const doubt = state.marks.launch === item.secondary.label && item.id === "launch" ? `<div class="upstairs"><h3>Pull these two.</h3><p>If Maya’s Tuesday message or the LANE-214 comment is wrong, the case is wrong. The checklist only confirms the flag is off. I am not asking you to trust a mood. I am asking you to trust those two sentences.</p></div>` : "";
+  document.getElementById("dossier").innerHTML = `
+    <svg class="clip" viewBox="0 0 40 80" aria-hidden="true"><path d="M26 16c0-8-12-8-12 2v44c0 8 16 8 16-2V30c0-5-8-5-8 1v28" fill="none" stroke="#8a8175" stroke-width="3" stroke-linecap="round"/></svg>
+    <div class="dossier-top">
+      <div>
+        <p class="case-no">${esc(item.num)} · ${esc(item.tone)} · filed 5:58am</p>
+        <h2>${esc(item.title)}</h2>
+      </div>
+      ${stamp}
+    </div>
+    <p class="margin">${esc(item.margin)}</p>
+    <p>${esc(item.thesis)}</p>
+    <div class="callout"><strong>${item.gap.startsWith("Needs:") ? "Needs: clarification" : "Read this before you nod"}</strong><br>${esc(item.gap.replace(/^Needs: clarification — /, "").replace(/^./, (letter) => letter.toUpperCase()))}</div>
+    <h3>Next steps</h3>
+    <ul class="steps">${item.sources.map((id) => `<li><strong>${esc(byId[id].short)}.</strong> ${esc(byId[id].nextStep)}</li>`).join("")}</ul>
+    <h3>The record</h3>
+    <ol class="timeline">${nodes}</ol>
+    <h3>What I won’t do</h3>
+    <ul class="clean">${item.wont.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>
+    <div class="actions">
+      <button type="button" data-action="mark" data-label="${esc(item.primary.label)}" aria-pressed="${primaryOn ? "true" : "false"}">${esc(item.primary.label)}</button>
+      <button type="button" class="${item.secondary.id === "refuse" ? "refuse" : ""}" data-action="secondary" aria-pressed="${secondaryOn ? "true" : "false"}">${esc(item.secondary.label)}</button>
+      <button type="button" data-action="brief" aria-pressed="${state.brief ? "true" : "false"}">${state.brief ? "Hide the brief" : "Internal brief"}</button>
+    </div>
+    ${doubt}${upstairs}${refusal}${brief}`;
+}
+
+function render(focus) {
+  renderFolders();
+  renderDossier();
+  if (focus) document.querySelector(focus)?.focus();
+}
+
+async function copyBrief(button) {
+  const text = document.getElementById("brief-text")?.textContent || "";
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "Copied. Still not sent.";
+  } catch {
+    const pre = document.getElementById("brief-text");
+    const range = document.createRange();
+    range.selectNodeContents(pre);
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    button.textContent = "Selected. I still won’t send it.";
+  }
+}
+
+function openCase(id) {
+  state.caseId = id;
+  state.openId = caseById[id].sources[0];
+  state.refusal = false;
+  render(`[data-action="case"][data-id="${CSS.escape(id)}"]`);
+  document.getElementById("live").textContent = `${caseById[id].num}. ${caseById[id].title}`;
+}
+
+document.addEventListener("click", (event) => {
+  const el = event.target.closest("[data-action]");
+  if (!el) return;
+  const action = el.dataset.action;
+  if (action === "case") {
+    openCase(el.dataset.id);
+    return;
+  }
+  if (action === "signal") {
+    state.openId = state.openId === el.dataset.id ? "" : el.dataset.id;
+    render(`[data-action="signal"][data-id="${CSS.escape(el.dataset.id)}"]`);
+    return;
+  }
+  if (action === "mark") {
+    const item = caseById[state.caseId];
+    state.marks[item.id] = item.primary.label;
+    state.refusal = false;
+    render(`[data-action="mark"]`);
+    return;
+  }
+  if (action === "brief") {
+    state.brief = !state.brief;
+    render(`[data-action="brief"]`);
+    return;
+  }
+  if (action === "secondary") {
+    const item = caseById[state.caseId];
+    if (item.secondary.id === "refuse") {
+      state.refusal = true;
+      state.brief = false;
+      render(`[data-action="secondary"]`);
+      document.getElementById("live").textContent = "Refused. Juno will not draft an external note.";
+      return;
+    }
+    state.marks[item.id] = item.secondary.label;
+    render(`[data-action="secondary"]`);
+    return;
+  }
+  if (action === "copy") copyBrief(el);
+});
+
+document.addEventListener("keydown", (event) => {
+  const index = Number(event.key) - 1;
+  if (index >= 0 && index < cases.length && !event.metaKey && !event.ctrlKey && !event.altKey) {
+    event.preventDefault();
+    openCase(cases[index].id);
+  }
+});
+
+render();
+</script>
+</body>
+</html>

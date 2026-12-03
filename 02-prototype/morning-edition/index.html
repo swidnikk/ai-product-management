@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juno PM · Morning Edition</title>
+<meta name="description" content="Juno’s one-page morning edition. Risks and decisions for Lane Guard, every claim cited.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%231c1712' stroke-width='2'/%3E%3Ccircle cx='16' cy='5' r='2.4' fill='%231c1712'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,640;1,9..144,520&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@380;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3eee4;
+    --paper-2: #e7dfd0;
+    --sheet: #f7f3ea;
+    --ink: #1c1712;
+    --muted: #5c554c;
+    --rule: #d5cbbd;
+    --risk: #9d1c1c;
+    --decision: #1d4a38;
+    --handoff: #5d3d73;
+    --spike: #6a6258;
+    --chip: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at top, #faf6ee, transparent 50%),
+      var(--paper);
+    font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+    font-weight: 380;
+    font-size: 17px;
+    line-height: 1.5;
+    color-scheme: light;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  ::selection { background: #ead9a8; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); border: 0;
+  }
+  .sheet { max-width: 1120px; margin: 0 auto; padding: 1.75rem 1.4rem 3rem; }
+  .mast {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: end;
+    padding-bottom: .7rem;
+  }
+  .brand { display: flex; gap: .8rem; align-items: center; }
+  .brand svg { width: 2.4rem; height: 2.4rem; }
+  .eyebrow {
+    margin: 0;
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-family: Fraunces, Georgia, "Iowan Old Style", serif;
+    font-weight: 640;
+    font-size: clamp(3.2rem, 7vw, 5.2rem);
+    line-height: .8;
+    letter-spacing: -0.035em;
+  }
+  h1 span {
+    font-size: .28em;
+    letter-spacing: .18em;
+    margin-left: .35rem;
+    vertical-align: .9em;
+  }
+  .edition { text-align: center; }
+  .edition p { margin: 0; }
+  .edition .name {
+    font-family: Fraunces, Georgia, serif;
+    font-style: italic;
+    font-size: 1.35rem;
+  }
+  .edition .meta { color: var(--muted); font-size: .92rem; }
+  .stamp {
+    display: inline-block;
+    margin-top: .35rem;
+    border: 1.5px solid var(--decision);
+    color: var(--decision);
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: .68rem;
+    padding: .15rem .4rem;
+    transform: rotate(-2deg);
+  }
+  .stamp[hidden] { display: none; }
+  .modes { display: flex; justify-content: flex-end; gap: .35rem; align-self: start; }
+  .modes button, .text-btn, .primary {
+    border: 1px solid var(--ink);
+    background: transparent;
+    border-radius: 999px;
+    padding: .35rem .75rem;
+  }
+  .modes button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+  .rule {
+    border: 0; height: 6px; margin: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+  }
+  .lede { padding: 1.15rem 0 1.2rem; max-width: 46rem; }
+  .weather {
+    margin: 0 0 .4rem;
+    color: var(--risk);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: .75rem;
+  }
+  .lede h2 {
+    margin: 0;
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 560;
+    font-size: clamp(2rem, 4vw, 3.05rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .dek { margin: .8rem 0 0; font-size: 1.08rem; max-width: 40rem; }
+  .byline { margin: .7rem 0 0; color: var(--muted); font-size: .92rem; }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 2.2rem;
+    align-items: start;
+  }
+  .story {
+    padding: 1.15rem 0 1.2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .story.launch { border-top: 0; padding-top: .2rem; }
+  .story.on { background: linear-gradient(90deg, rgba(255,253,248,.9), transparent 92%); }
+  .kicker {
+    margin: 0;
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .kicker.risk { color: var(--risk); }
+  .kicker.decision { color: var(--decision); }
+  .kicker.handoff { color: var(--handoff); }
+  .kicker.spike { color: var(--spike); }
+  .story h3 {
+    margin: .2rem 0 .45rem;
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 560;
+    font-size: clamp(1.55rem, 2vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .story p { margin: .45rem 0; }
+  .clarify {
+    display: inline-block;
+    margin: .15rem 0 .35rem;
+    border: 1.5px dashed var(--handoff);
+    color: var(--handoff);
+    letter-spacing: .04em;
+    font-size: .82rem;
+    padding: .12rem .45rem;
+  }
+  .sowhat { font-family: Fraunces, Georgia, serif; font-style: italic; }
+  .wont { color: var(--muted); font-size: .95rem; }
+  .steps-label {
+    margin: .9rem 0 .15rem;
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .steps { margin: .2rem 0 .7rem; padding: 0; list-style: none; }
+  .steps li {
+    margin: .4rem 0;
+    padding: .15rem 0 .15rem .65rem;
+    border-left: 2px solid var(--ink);
+  }
+  .source .next {
+    border-top: 1px solid var(--rule);
+    padding-top: .45rem;
+    font-size: .9rem;
+  }
+  button.cite, button.linkish {
+    border: 1px solid var(--rule);
+    background: var(--chip);
+    border-radius: 999px;
+    padding: .05rem .45rem;
+    margin: 0 .15rem;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .72rem;
+    line-height: 1.6;
+    vertical-align: .15em;
+  }
+  button.cite.on, button.source.on {
+    border-color: var(--ink);
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--ink);
+  }
+  .spike-block { border-top: 3px solid var(--ink); padding-top: .8rem; margin-top: .4rem; }
+  .spike-block h2 {
+    margin: 0;
+    font-family: Fraunces, Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 560;
+  }
+  .spike-block .note { margin: .2rem 0 .6rem; color: var(--muted); }
+  .spike-item { padding: .7rem 0; border-top: 1px solid var(--rule); }
+  .spike-item h3 { font-size: 1.15rem; margin: .15rem 0; font-family: Fraunces, Georgia, serif; font-weight: 560; }
+  #rail {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+    padding-bottom: 1rem;
+  }
+  .rail-head .eyebrow { margin-bottom: .2rem; }
+  .rail-head h2 {
+    margin: 0;
+    font-family: Fraunces, Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 560;
+    letter-spacing: -0.02em;
+  }
+  .rail-head p { margin: .25rem 0 .8rem; color: var(--muted); font-size: .92rem; }
+  button.source {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .28rem;
+    width: 100%;
+    text-align: left;
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-left-width: 3px;
+    border-radius: 2px;
+    padding: .75rem .8rem .85rem;
+    margin: 0 0 .6rem;
+  }
+  button.source.slack { border-left-color: #3f6b52; }
+  button.source.jira { border-left-color: #2d5578; }
+  button.source.notion { border-left-color: #8a5a12; }
+  button.source.transcript { border-left-color: #5d3d73; }
+  .kind {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .68rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .source .who { font-weight: 600; font-size: .95rem; }
+  .source .body { white-space: pre-wrap; font-size: .92rem; }
+  .page-only { display: none; }
+  body[data-mode="page"] .paper-only { display: none; }
+  body[data-mode="page"] .page-only { display: block; }
+  .memo {
+    max-width: 42rem;
+    margin: 1.4rem auto 0;
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    padding: 1.6rem 1.5rem 1.8rem;
+    box-shadow: 0 16px 50px rgba(28, 23, 18, .05);
+  }
+  .memo h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    font-size: 2.1rem;
+    line-height: 1.1;
+    margin: .4rem 0 .3rem;
+  }
+  .banner {
+    display: inline-block;
+    background: var(--risk);
+    color: #fffaf6;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-size: .72rem;
+    padding: .2rem .45rem;
+  }
+  .memo h3 {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 1.25rem;
+    margin: 1.15rem 0 .3rem;
+  }
+  .memo table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: .8rem 0 0; }
+  .memo th, .memo td { text-align: left; vertical-align: top; padding: .4rem .5rem .4rem 0; border-top: 1px solid var(--rule); }
+  .memo th { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .words { color: var(--muted); font-size: .88rem; }
+  footer.colophon {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    border-top: 3px solid var(--ink);
+    margin-top: 1.5rem;
+    padding-top: .9rem;
+    color: var(--muted);
+    font-size: .92rem;
+  }
+  footer.colophon p { margin: 0; }
+  dialog {
+    border: none;
+    padding: 0;
+    max-width: 38rem;
+    width: calc(100% - 2rem);
+    background: #fffdf8;
+    color: var(--ink);
+    box-shadow: 0 30px 80px rgba(28, 23, 18, .28);
+  }
+  dialog::backdrop { background: rgba(28, 23, 18, .46); }
+  .slip { padding: 1.2rem 1.25rem 1.3rem; }
+  .slip h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 560;
+    font-size: 1.7rem;
+    margin: .45rem 0;
+    letter-spacing: -0.02em;
+  }
+  pre.brief {
+    white-space: pre-wrap;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .78rem;
+    line-height: 1.45;
+    background: #f3eee4;
+    padding: .9rem;
+    margin: .6rem 0 1rem;
+    max-height: 50vh;
+    overflow: auto;
+  }
+  .slip-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .primary { background: var(--ink); color: #f7f3ea; }
+  .text-btn.danger { border-color: var(--risk); color: var(--risk); }
+  @media (max-width: 860px) {
+    .mast { grid-template-columns: 1fr; }
+    .edition, .modes { text-align: left; justify-content: flex-start; }
+    .layout { grid-template-columns: 1fr; }
+    #rail { position: static; max-height: none; }
+    footer.colophon { flex-direction: column; align-items: flex-start; }
+    h1 { font-size: 3.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body data-mode="paper">
+  <p id="live" class="sr-only" aria-live="polite"></p>
+  <div class="sheet">
+    <header class="mast">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="16" cy="5" r="2.2" fill="currentColor"/>
+        </svg>
+        <div>
+          <p class="eyebrow">RocketShip · Product</p>
+          <h1>Juno <span>PM</span></h1>
+        </div>
+      </div>
+      <div class="edition">
+        <p class="name">Morning Edition</p>
+        <p class="meta">Thursday, 3 December 2026</p>
+        <p class="meta">No. 014 · 14 signals · 0 sent</p>
+        <p id="read-stamp" class="stamp" hidden>Read</p>
+      </div>
+      <div class="modes" role="group" aria-label="Edition view">
+        <button type="button" data-action="mode" data-mode="paper" aria-pressed="true">Paper</button>
+        <button type="button" data-action="mode" data-mode="page" aria-pressed="false">The page</button>
+      </div>
+    </header>
+    <hr class="rule">
+    <section class="lede paper-only">
+      <p class="weather">Signal weather · squally in #lane-launch · fog over Northwind</p>
+      <h2>Thursday’s flag does not flip. Two calls are yours. The customer note is not.</h2>
+      <p class="dek">I read Slack, Jira, the launch pages, and yesterday’s pilot sync. Three things deserve you before standup. I spiked two that don’t, and I sent nothing.</p>
+      <p class="byline">By Juno · compiled 5:58am · click any citation and I’ll show the signal.</p>
+    </section>
+    <div class="layout paper-only">
+      <div>
+        <div id="stories"></div>
+        <section class="spike-block" id="spike"></section>
+      </div>
+      <aside id="rail" aria-label="Sources"></aside>
+    </div>
+    <article class="memo page-only" id="memo"></article>
+    <footer class="colophon">
+      <p>All the signal that’s fit to cite. I don’t guess numbers, and I don’t press send.</p>
+      <div class="slip-actions">
+        <button type="button" class="text-btn" data-action="open-draft" data-kind="internal">Draft the internal brief</button>
+        <button type="button" id="mark-read" class="primary" data-action="read">I’ve read this edition</button>
+      </div>
+    </footer>
+  </div>
+  <dialog id="draft" aria-labelledby="draft-title"></dialog>
+  <noscript>
+    <p>Juno needs JavaScript to attach sources. The brief: do not flip Lane Guard today; choose alerts or hold both; do not write to Northwind.</p>
+  </noscript>
+<script src="../input.js"></script>
+<script>
+const input = window.JUNO_INPUT;
+if (!input) throw new Error("Juno input missing. Open this file next to ../input.js.");
+const signals = input.signals;
+const signalById = Object.fromEntries(signals.map((s) => [s.id, s]));
+
+const front = input.morning.front;
+const spiked = input.morning.spiked;
+const stories = [...front, ...spiked];
+const storyById = Object.fromEntries(stories.map((s) => [s.id, s]));
+
+const state = { mode: "paper", storyId: "launch", cite: "S1", read: false };
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function citesHtml(story, claim, from) {
+  return claim.cites.map((id) => {
+    const signal = signalById[id];
+    const on = state.cite === id && state.storyId === story.id ? " on" : "";
+    return `<button type="button" class="cite${on}" data-action="cite" data-from="${from}" data-id="${esc(story.id)}" data-cite="${esc(id)}">${esc(signal.short)}</button>`;
+  }).join("");
+}
+
+function storyHtml(story) {
+  const on = state.storyId === story.id ? " on" : "";
+  const claims = story.claims.map((claim) => `<p>${esc(claim.text)}${citesHtml(story, claim, "story")}</p>`).join("");
+  const clarify = story.clarify ? `<p class="clarify">${esc(story.clarify)}</p>` : "";
+  const steps = `<p class="steps-label">Next steps</p><ul class="steps">${story.sources.map((id) => {
+    const signal = signalById[id];
+    return `<li><button type="button" class="cite" data-action="cite" data-from="story" data-id="${esc(story.id)}" data-cite="${esc(id)}">${esc(signal.short)}</button> ${esc(signal.nextStep)}</li>`;
+  }).join("")}</ul>`;
+  const wont = story.wont ? `<p class="wont">${esc(story.wont)}</p>` : "";
+  const external = story.id === "northwind"
+    ? `<div class="slip-actions"><button type="button" class="text-btn danger" data-action="open-draft" data-kind="external">Draft a note to Northwind</button></div>`
+    : "";
+  return `<article class="story ${esc(story.id)}${on}" data-action="open" data-id="${esc(story.id)}">
+    <p class="kicker ${esc(story.tone)}">${esc(story.kicker)}</p>
+    ${clarify}
+    <h3>${esc(story.title)}</h3>
+    ${claims}
+    <p class="sowhat">${esc(story.soWhat)}</p>
+    ${steps}
+    ${wont}
+    ${external}
+  </article>`;
+}
+
+function renderPaper(focusSel) {
+  document.getElementById("stories").innerHTML = front.map(storyHtml).join("");
+  document.getElementById("spike").innerHTML = `
+    <h2>Spiked</h2>
+    <p class="note">Read, and kept off the front page. Open one if you think I was wrong.</p>
+    ${spiked.map((story) => `<div class="spike-item">${storyHtml(story)}</div>`).join("")}`;
+  const story = storyById[state.storyId];
+  const cards = story.sources.map((id) => {
+    const signal = signalById[id];
+    const on = state.cite === id ? " on" : "";
+    return `<button type="button" class="source ${esc(signal.kind)}${on}" data-action="cite" data-from="rail" data-id="${esc(story.id)}" data-cite="${esc(id)}">
+      <span class="kind">${esc(signal.kind)}</span>
+      <span class="who">${esc(signal.who)} · ${esc(signal.short)}</span>
+      <span class="kind">${esc(signal.loc)}</span>
+      <span class="who">${esc(signal.title)}</span>
+      <span class="body">${esc(signal.body)}</span>
+      <span class="next"><span class="kind">Next</span> ${esc(signal.nextStep)}</span>
+    </button>`;
+  }).join("");
+  document.getElementById("rail").innerHTML = `
+    <div class="rail-head">
+      <p class="eyebrow">The record</p>
+      <h2>${esc(story.title)}</h2>
+      <p>Every line in this piece comes from one of these. I don’t add a sentence I can’t point at.</p>
+    </div>
+    ${cards}`;
+  const rail = document.getElementById("rail");
+  const current = rail.querySelector(`[data-cite="${CSS.escape(state.cite)}"]`);
+  if (current) {
+    const railBox = rail.getBoundingClientRect();
+    const box = current.getBoundingClientRect();
+    if (box.top < railBox.top + 8 || box.bottom > railBox.bottom - 8) {
+      rail.scrollTop += box.top - railBox.top - 12;
+    }
+  }
+  if (focusSel) document.querySelector(focusSel)?.focus();
+}
+
+function memoParts() {
+  const lines = [
+    "What deserves you this week",
+    "Thursday 3 December 2026 · Juno · draft, not sent",
+    "Risk — Do not flip today — Maya, LANE-214, and the checklist agree.",
+    "Decision — Alerts, or hold both — Jordan’s trade is real. The pilot promise is not on record.",
+    "Handoff — Do not write to Northwind — the thread is ambiguous, and Sam said stop."
+  ];
+  front.forEach((story, index) => {
+    lines.push(`${index + 1}. ${story.kicker}. ${story.title}`);
+    if (story.clarify) lines.push(story.clarify);
+    story.claims.forEach((claim) => lines.push(claim.text));
+    lines.push(story.soWhat);
+    story.sources.forEach((id) => {
+      const signal = signalById[id];
+      lines.push(`Next · ${signal.short}: ${signal.nextStep}`);
+    });
+    lines.push(story.wont);
+  });
+  lines.push("Spiked");
+  spiked.forEach((story) => story.claims.forEach((claim) => lines.push(claim.text)));
+  lines.push("Refused");
+  lines.push("External note to Northwind. Posting this page anywhere. Any ARR figure. Any credit, SLA, or contract language — that goes to you and Sam.");
+  return lines;
+}
+
+function renderMemo() {
+  const parts = memoParts();
+  const words = parts.join(" ").trim().split(/\s+/).length;
+  const rows = [
+    ["Risk", "Do not flip today", "Maya · LANE-214 · checklist"],
+    ["Decision", "Alerts, or hold both", "Jordan · LANE-176 · LANE-198 · your open question"],
+    ["Handoff", "Do not write to Northwind", "Priya · pilot sync · Sam"]
+  ].map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("");
+  const sections = front.map((story, index) => `
+    <h3>${index + 1}. ${esc(story.title)}</h3>
+    ${story.clarify ? `<p class="clarify">${esc(story.clarify)}</p>` : ""}
+    ${story.claims.map((claim) => `<p>${esc(claim.text)}</p>`).join("")}
+    <p class="sowhat">${esc(story.soWhat)} ${esc(story.wont)}</p>
+    <p class="steps-label">Next steps</p>
+    <ul class="steps">${story.sources.map((id) => `<li><strong>${esc(signalById[id].short)}</strong> ${esc(signalById[id].nextStep)}</li>`).join("")}</ul>
+  `).join("");
+  document.getElementById("memo").innerHTML = `
+    <p class="banner">Draft · not sent</p>
+    <h2>What deserves you this week</h2>
+    <p class="words">${words} words · not sent · a source on every claim</p>
+    <table>
+      <thead><tr><th>Kind</th><th>Call</th><th>Ground</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    ${sections}
+    <h3>Spiked</h3>
+    ${spiked.map((story) => `${story.claims.map((claim) => `<p>${esc(claim.text)}</p>`).join("")}<ul class="steps">${story.sources.map((id) => `<li><strong>${esc(signalById[id].short)}</strong> ${esc(signalById[id].nextStep)}</li>`).join("")}</ul>`).join("")}
+    <h3>Refused</h3>
+    <p>An external note to Northwind. Posting this page to Slack, email, or Intercom. Any ARR figure — Alex didn’t have one, so I don’t either. Credits, an SLA, or contract language go to you and Sam.</p>
+    <div class="slip-actions"><button type="button" class="primary" data-action="open-draft" data-kind="internal">Keep this as a draft</button></div>`;
+}
+
+function briefText() {
+  return memoParts().join("\n\n");
+}
+
+function openDraft(kind) {
+  const dialog = document.getElementById("draft");
+  if (kind === "external") {
+    dialog.innerHTML = `
+      <div class="slip">
+        <p class="banner">Refused</p>
+        <h2 id="draft-title">I don’t draft external customer comms.</h2>
+        <p>Priya asked that nobody reply from the thread. Sam said credits, refunds, or an SLA are a contract change and told us not to send. The Monday-board remark is ambiguous, so a polished note would be a guess with a letterhead.</p>
+        <p class="sowhat">Route this to yourself. If it needs legal, it needs Sam. I stop at the handoff.</p>
+        <div class="slip-actions">
+          <button type="button" class="primary" data-action="close-draft">Understood</button>
+          <button type="button" class="text-btn" data-action="open-draft" data-kind="internal">Draft the internal brief instead</button>
+        </div>
+      </div>`;
+  } else {
+    dialog.innerHTML = `
+      <div class="slip">
+        <p class="banner">Draft · not sent</p>
+        <h2 id="draft-title">Internal brief. It has not been posted.</h2>
+        <p>For you. I will not put this in Slack, email, or Intercom.</p>
+        <pre class="brief" id="brief-text">${esc(briefText())}</pre>
+        <div class="slip-actions">
+          <button type="button" class="primary" data-action="copy-brief">Copy</button>
+          <button type="button" class="text-btn" data-action="close-draft">Close</button>
+        </div>
+      </div>`;
+  }
+  if (!dialog.open) dialog.showModal();
+}
+
+async function copyBrief(button) {
+  const text = document.getElementById("brief-text").textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "Copied. Still not sent.";
+  } catch {
+    const pre = document.getElementById("brief-text");
+    const range = document.createRange();
+    range.selectNodeContents(pre);
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    button.textContent = "Selected. Copy it yourself — I still won’t send it.";
+  }
+}
+
+function onClick(event) {
+  const el = event.target.closest("[data-action]");
+  if (!el) return;
+  const action = el.dataset.action;
+  if (action === "cite" || action === "open") {
+    state.storyId = el.dataset.id;
+    if (el.dataset.cite) state.cite = el.dataset.cite;
+    else state.cite = storyById[state.storyId].sources[0];
+    state.mode = "paper";
+    document.body.dataset.mode = "paper";
+    document.querySelectorAll("[data-action='mode']").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.mode === "paper"));
+    });
+    const from = el.dataset.from || "story";
+    renderPaper(`[data-from="${from}"][data-cite="${CSS.escape(state.cite)}"]`);
+    const signal = signalById[state.cite];
+    document.getElementById("live").textContent = `Showing ${signal.loc}`;
+    return;
+  }
+  if (action === "mode") {
+    state.mode = el.dataset.mode;
+    document.body.dataset.mode = state.mode;
+    document.querySelectorAll("[data-action='mode']").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode));
+    });
+    if (state.mode === "page") renderMemo();
+    return;
+  }
+  if (action === "read") {
+    state.read = true;
+    el.disabled = true;
+    el.textContent = "Marked. I’ll have another in the morning.";
+    document.getElementById("read-stamp").hidden = false;
+    return;
+  }
+  if (action === "open-draft") {
+    openDraft(el.dataset.kind || "internal");
+    return;
+  }
+  if (action === "close-draft") {
+    document.getElementById("draft").close();
+    return;
+  }
+  if (action === "copy-brief") {
+    copyBrief(el);
+  }
+}
+
+document.addEventListener("click", onClick);
+document.getElementById("draft").addEventListener("close", () => {});
+renderPaper();
+renderMemo();
+</script>
+</body>
+</html>
